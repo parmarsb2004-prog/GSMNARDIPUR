@@ -9,10 +9,12 @@ import Courses from "./pages/Courses";
 import Departments from "./pages/Departments";
 import DepartmentDetail from "./pages/DepartmentDetail";
 import Faculty from "./pages/Faculty";
-import Admissions from "./pages/Admissions";
+// ADMISSION SECTION - Temporarily hidden, restore when needed
+// import Admissions from "./pages/Admissions";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
 import News from "./pages/News";
+import Requirements from "./pages/Requirements";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 
@@ -24,11 +26,13 @@ import StudentSignup from "./pages/auth/StudentSignup";
 import ForgotPassword from "./pages/auth/ForgotPassword";
 import StudentDashboard from "./pages/dashboard/StudentDashboard";
 import AdminDashboard from "./pages/dashboard/AdminDashboard";
+import AdminGallery from "./pages/dashboard/AdminGallery";
 import { Navigate } from "react-router-dom";
 import ResetPassword from "./pages/auth/ResetPassword";
 
 const PrivateRoute = ({ children, allowedRole }: { children: JSX.Element, allowedRole: "student" | "admin" }) => {
-  const { user, role } = useAuth();
+  const { user, role, loading } = useAuth();
+  if (loading) return <div className="min-h-screen flex items-center justify-center text-muted-foreground">Loading…</div>;
   if (!user) return <Navigate to={allowedRole === "admin" ? "/admin-login" : "/student-login"} replace />;
   if (role !== allowedRole) return <Navigate to="/" replace />;
   return children;
@@ -52,9 +56,13 @@ const App = () => (
             <Route path="/departments" element={<Departments />} />
             <Route path="/departments/:id" element={<DepartmentDetail />} />
             <Route path="/faculty" element={<Faculty />} />
+            {/* ADMISSION SECTION - Temporarily hidden, restore when needed
             <Route path="/admissions" element={<Admissions />} />
+            */}
+            <Route path="/admissions" element={<Navigate to="/" replace />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/requirements" element={<Requirements />} />
             
             {/* Auth Routes */}
             <Route path="/student-login" element={<StudentLogin />} />
@@ -79,6 +87,14 @@ const App = () => (
                   <AdminDashboard />
                 </PrivateRoute>
               } 
+            />
+            <Route
+              path="/admin/gallery"
+              element={
+                <PrivateRoute allowedRole="admin">
+                  <AdminGallery />
+                </PrivateRoute>
+              }
             />
 
             <Route path="*" element={<NotFound />} />

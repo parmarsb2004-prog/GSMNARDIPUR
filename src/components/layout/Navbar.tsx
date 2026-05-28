@@ -6,16 +6,18 @@ import { useAuth } from "../../context/AuthContext";
 import logoImg from "../../assets/logo.jpeg";
 
 const navLinks = [
-  { label: "Home", path: "/" },
-  { label: "Faculty", path: "/faculty" },
-  { label: "Contact Us", path: "/contact" },
-  { label: "News & Updates", path: "/news" },
+  { label: "Home",          path: "/" },
+  { label: "About Us",      path: "/about" },
+  { label: "Faculty",       path: "/faculty" },
+  { label: "Contact Us",    path: "/contact" },
+  { label: "News & Updates",path: "/news" },
+  { label: "Gallery",       path: "/gallery" },
+  { label: "Requirements ( ભરતી પ્રક્રિયા )", path: "/requirements", highlight: true },
 ];
 
 const actionLinks = [
   { label: "Student Login", path: "/student-login" },
   { label: "Admin Login", path: "/admin-login" },
-  { label: "Apply Now", path: "/admissions", cta: true },
 ];
 
 const Navbar = () => {
@@ -52,7 +54,7 @@ const Navbar = () => {
               <img src={logoImg} alt="Gramseva Mandir Logo" className="w-full h-full object-contain" />
             </div>
             <div>
-              <h1 className="font-heading text-lg font-bold text-vibrant-gold leading-tight drop-shadow-md">Mahila Gram Seva Mandir</h1>
+              <h1 className="font-heading text-lg font-bold text-vibrant-gold leading-tight drop-shadow-md">Gram Seva Mandir</h1>
               <p className="text-xs text-vibrant-gold/80 tracking-widest uppercase font-semibold">Nardipur</p>
             </div>
           </Link>
@@ -60,6 +62,48 @@ const Navbar = () => {
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => (
+              link.highlight ? (
+                <motion.div
+                  key={link.label}
+                  animate={{
+                    scale: [1, 1.08, 1],
+                    boxShadow: [
+                      "0 0 0px 0px rgba(245,197,24,0)",
+                      "0 0 14px 5px rgba(245,197,24,0.75)",
+                      "0 0 0px 0px rgba(245,197,24,0)",
+                    ],
+                  }}
+                  transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+                  style={{ borderRadius: "8px" }}
+                >
+                  <Link
+                    to={link.path}
+                    className="block px-4 py-1.5 rounded-lg font-bold text-navy bg-vibrant-gold text-center leading-tight"
+                  >
+                    <span style={{ display: "block", fontSize: "13px", fontWeight: 700, lineHeight: 1.3 }}>
+                      Recruitment
+                    </span>
+                    <span style={{ display: "block", fontSize: "10px", fontWeight: 400, lineHeight: 1.3, fontFamily: "'Noto Sans Gujarati', sans-serif", opacity: 0.85 }}>
+                      ( ભરતી પ્રક્રિયા )
+                    </span>
+                  </Link>
+                </motion.div>
+              ) : (
+                <Link
+                  key={link.label}
+                  to={link.path}
+                  className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${
+                    isActive(link.path)
+                      ? "text-navy bg-vibrant-gold shadow-md"
+                      : "text-vibrant-gold hover:text-white hover:bg-vibrant-gold/10"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              )
+            ))}
+
+            {visibleActionLinks.map((link) => (
               <Link
                 key={link.label}
                 to={link.path}
@@ -68,24 +112,6 @@ const Navbar = () => {
                     ? "text-navy bg-vibrant-gold shadow-md"
                     : "text-vibrant-gold hover:text-white hover:bg-vibrant-gold/10"
                 }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-
-            {visibleActionLinks.map((link) => (
-              <Link
-                key={link.label}
-                to={link.path}
-                className={
-                  link.cta
-                    ? "ml-2 px-5 py-2.5 rounded-lg gold-gradient text-primary font-semibold text-sm hover:opacity-90 transition-opacity"
-                    : `px-4 py-2 rounded-lg text-sm font-bold transition-all ${
-                        isActive(link.path)
-                          ? "text-navy bg-vibrant-gold shadow-md"
-                          : "text-vibrant-gold hover:text-white hover:bg-vibrant-gold/10"
-                      }`
-                }
               >
                 {link.label}
               </Link>
@@ -150,15 +176,11 @@ const Navbar = () => {
                 <Link
                   key={link.label}
                   to={link.path}
-                  className={
-                    link.cta
-                      ? "mt-2 block px-5 py-3 rounded-lg gold-gradient text-primary font-semibold text-center"
-                      : `block px-4 py-3 rounded-lg text-lg font-bold transition-all ${
-                          isActive(link.path)
-                            ? "text-navy bg-vibrant-gold shadow-md"
-                            : "text-vibrant-gold hover:text-white hover:bg-vibrant-gold/10"
-                        }`
-                  }
+                  className={`block px-4 py-3 rounded-lg text-lg font-bold transition-all ${
+                    isActive(link.path)
+                      ? "text-navy bg-vibrant-gold shadow-md"
+                      : "text-vibrant-gold hover:text-white hover:bg-vibrant-gold/10"
+                  }`}
                 >
                   {link.label}
                 </Link>

@@ -1,71 +1,69 @@
 import { useState } from "react";
 import AnimatedSection from "@/components/AnimatedSection";
-import SectionHeading from "@/components/SectionHeading";
-import { Check } from "lucide-react";
+import { Check, Upload } from "lucide-react";
 import heroBg from "../assets/hero-campus.jpg";
 import { submitAdmissionApplication } from "@/lib/admissionsService";
 import { toast } from "sonner";
 
 const steps = ["Personal Info", "Documents", "Review"];
 
-const requiredDocs = ["10th Marksheet", "12th Marksheet", "ID Proof (Aadhar/PAN)", "Passport Size Photo"];
+const docFields = [
+  { key: "photoFile",       label: "Passport Size Photo",  hint: "JPG, PNG (max 5MB)" },
+  { key: "aadharFile",      label: "Aadhar Card",          hint: "PDF, JPG, PNG (max 5MB)" },
+  { key: "marksheet10File", label: "10th Marksheet",       hint: "PDF, JPG, PNG (max 5MB)" },
+  { key: "marksheet12File", label: "12th Marksheet",       hint: "PDF, JPG, PNG (max 5MB)" },
+] as const;
+
+type DocKey = typeof docFields[number]["key"];
 
 const Admissions = () => {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState({ name: "", email: "", phone: "", dob: "", course: "", address: "" });
+  const [docs, setDocs] = useState<Partial<Record<DocKey, File>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [uploadedDocs, setUploadedDocs] = useState<Record<string, boolean>>({});
 
   const update = (k: string, v: string) => setForm({ ...form, [k]: v });
-
-  const markDocUploaded = (docLabel: string) => {
-    setUploadedDocs((prev) => ({ ...prev, [docLabel]: true }));
-  };
+  const setDoc = (key: DocKey, file: File | null) =>
+    setDocs((prev) => file ? { ...prev, [key]: file } : { ...prev, [key]: undefined });
 
   const handleSubmit = async () => {
     if (isSubmitting) return;
-
-    // Final validation before submit
-    if (!form.name || !form.email || !form.phone || !form.dob || !form.course) {
-      toast.error("Please fill all required fields before submitting.");
-      return;
-    }
-
     setIsSubmitting(true);
     try {
-      await submitAdmissionApplication(form);
+      await submitAdmissionApplication({
+        ...form,
+        photoFile:       docs.photoFile       ?? null,
+        aadharFile:      docs.aadharFile      ?? null,
+        marksheet10File: docs.marksheet10File ?? null,
+        marksheet12File: docs.marksheet12File ?? null,
+      });
       toast.success("Application submitted successfully!");
       setForm({ name: "", email: "", phone: "", dob: "", course: "", address: "" });
+      setDocs({});
       setStep(0);
-    } catch {
-      toast.error("Could not submit application. Please try again.");
+    } catch (e: any) {
+      toast.error(e?.message || "Could not submit application. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleNext = () => {
-    // Step‑wise validation
     if (step === 0) {
       if (!form.name || !form.email || !form.phone || !form.dob || !form.course) {
         toast.error("Please complete all required details before continuing.");
         return;
       }
     }
-
     if (step === 1) {
-      const allDocsUploaded = requiredDocs.every((doc) => uploadedDocs[doc]);
-      if (!allDocsUploaded) {
-        toast.error("Please upload all required documents before continuing.");
+      const missing = docFields.filter((d) => !docs[d.key]).map((d) => d.label);
+      if (missing.length) {
+        toast.error(`Please upload: ${missing.join(", ")}`);
         return;
       }
     }
-
-    if (step < 2) {
-      setStep(step + 1);
-    } else {
-      void handleSubmit();
-    }
+    if (step < 2) setStep(step + 1);
+    else void handleSubmit();
   };
 
   return (
@@ -125,9 +123,6 @@ const Admissions = () => {
                     <option value="">Select a course</option>
                     <option>Home Science Management</option>
                     <option>Farm Management</option>
-                    <option>MBA</option>
-                    <option>BBA</option>
-                    <option>BCA</option>
                   </select>
                 </div>
                 <div className="sm:col-span-2">
@@ -138,28 +133,37 @@ const Admissions = () => {
             )}
 
             {step === 1 && (
-              <div className="space-y-6">
-                <p className="text-muted-foreground mb-6">Upload the following documents (PDF or image format):</p>
-                {requiredDocs.map((doc) => (
-                  <div key={doc} className="flex items-center gap-4 p-4 rounded-lg border bg-background">
-                    <div className="flex-1">
-                      <p className="font-medium text-sm">{doc}</p>
-                      <p className="text-xs text-muted-foreground">PDF, JPG, PNG (max 5MB)</p>
+              <div className="space-y-5">
+                <p className="text-muted-foreground mb-2">Upload the following documents (PDF or image, max 5MB each):</p>
+                {docFields.map((doc) => {
+                  const file = docs[doc.key];
+                  return (
+                    <div key={doc.key} className="flex items-center gap-4 p-4 rounded-lg border bg-background">
+                      <div className="flex-1">
+                        <p className="font-medium text-sm">{doc.label} *</p>
+                        <p className="text-xs text-muted-foreground">{doc.hint}</p>
+                        {file && <p className="text-xs text-green-600 mt-1 truncate">✓ {file.name}</p>}
+                      </div>
+                      <label className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary text-sm font-medium cursor-pointer hover:bg-muted transition-colors shrink-0">
+                        <Upload className="w-4 h-4" />
+                        {file ? "Change" : "Choose File"}
+                        <input
+                          type="file"
+                          accept=".pdf,.jpg,.jpeg,.png"
+                          className="hidden"
+                          onChange={(e) => {
+                            const f = e.target.files?.[0];
+                            if (f && f.size > 5 * 1024 * 1024) {
+                              toast.error(`${doc.label}: File too large (max 5MB)`);
+                              return;
+                            }
+                            setDoc(doc.key, f ?? null);
+                          }}
+                        />
+                      </label>
                     </div>
-                    <label className="px-4 py-2 rounded-lg bg-secondary text-sm font-medium cursor-pointer hover:bg-muted transition-colors">
-                      Choose File
-                      <input
-                        type="file"
-                        className="hidden"
-                        onChange={(e) => {
-                          if (e.target.files && e.target.files.length > 0) {
-                            markDocUploaded(doc);
-                          }
-                        }}
-                      />
-                    </label>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
 

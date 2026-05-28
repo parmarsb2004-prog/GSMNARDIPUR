@@ -31,7 +31,7 @@ const News = () => {
               News & Updates
             </h1>
             <p className="text-primary-foreground/70 text-lg max-w-3xl mx-auto">
-              Announcements, admissions, events, and important notices from Mahila Gram Vidhyapith, Nardipur.
+              Announcements, admissions, events, and important notices from Gram Seva Mandir, Nardipur.
             </p>
           </AnimatedSection>
         </div>

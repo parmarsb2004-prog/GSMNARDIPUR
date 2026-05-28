@@ -1,6 +1,6 @@
 import AnimatedSection from "@/components/AnimatedSection";
 import heroBg from "../assets/hero-campus.jpg";
-import { User, GraduationCap, Building2 } from "lucide-react";
+import { User, GraduationCap } from "lucide-react";
 
 // Import Faculty Photos
 import manjulabenImg from "../assets/faculty/Ms. Manjulaben Padvi.jpeg";
@@ -17,7 +17,7 @@ interface FacultyMember {
   name: string;
   role: string;
   qualification?: string;
-  dept: string;
+  joiningDate?: string;
   image?: string;
 }
 
@@ -26,61 +26,60 @@ const facultyData: FacultyMember[] = [
     name: "Ms. Manjulaben J Padvi",
     role: "Incharge Principal",
     qualification: "BRS, MA, GBTC",
-    dept: "Academic Administration",
+    joiningDate: "01/10/1994",
     image: manjulabenImg
   },
   {
     name: "Mr. Uday I Nayak",
-    role: "Faculty Member",
+    role: "Professor",
     qualification: "BA, MA, B.Ed (English)",
-    dept: "Language Arts",
+    joiningDate: "01/03/1996",
     image: udayImg
   },
   {
     name: "Dr. Ranjit Solanki",
     role: "Professor",
-    qualification: "M.A., M.BEd, NET, PhD",
-    dept: "Arts & Humanities",
+    qualification: "M.A.,B.ed,M.ed,M.Phil,NET,Ph.D",
+    joiningDate: "18/03/2018",
     image: ranjitImg
+  },
+  {
+    name: "Mr. Karansinh Rathod",
+    role: "Professor",
+    qualification: "BRS, MRS",
+    joiningDate: "01/07/2024",
+    image: karansinhImg
   },
   {
     name: "Mr. Tushar Parmar",
     role: "Shram Sanyojak",
     qualification: "BRS, MSW, PGDCA",
-    dept: "Student Welfare",
+    joiningDate: "14/03/2023",
     image: tusharImg
-  },
-  {
-    name: "Ms. Pinkiben Thakor",
-    role: "Adhoc Professor",
-    qualification: "BRS, MRS",
-    dept: "Academic Faculty",
-    image: pinkibenImg
-  },
-  {
-    name: "Mr. Karansinh Rathod",
-    role: "Faculty Member",
-    dept: "Rural Science",
-    image: karansinhImg
-  },
-  {
-    name: "Ms. Ritaben Thakor",
-    role: "Computer Operator",
-    qualification: "BRS",
-    dept: "Technical Department",
-    image: ritabenImg
   },
   {
     name: "Mr. Kanubhai Asari",
     role: "Peon",
-    dept: "Support Staff",
+    joiningDate: "10/02/1992",
     image: kanubhaiImg
   },
   {
     name: "Mr. Mukeshbhai G Parmar",
     role: "Peon",
-    dept: "Support Staff",
+    joiningDate: "01/11/1992",
     image: mukeshbhaiImg
+  },
+  {
+    name: "Ms. Pinkiben Thakor",
+    role: "Adhoc Professor",
+    qualification: "BRS, MRS",
+    image: pinkibenImg
+  },
+  {
+    name: "Ms. Ritaben Thakor",
+    role: "Computer Operator",
+    qualification: "BRS",
+    image: ritabenImg
   },
 ];
 
@@ -133,16 +132,17 @@ const Faculty = () => {
 
                     <div className="w-full space-y-3 mt-auto">
                       {f.qualification && (
-                        <div className="flex items-start gap-2.5 text-sm text-muted-foreground group/item">
-                          <GraduationCap size={16} className="text-navy/50 mt-0.5" />
+                        <div className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                          <GraduationCap size={16} className="text-navy/50 mt-0.5 shrink-0" />
                           <span className="leading-tight">{f.qualification}</span>
                         </div>
                       )}
-
-                      <div className="flex items-start gap-2.5 text-sm text-navy/70 italic group/item">
-                        <Building2 size={16} className="text-vibrant-gold/70 mt-0.5" />
-                        <span className="leading-tight">{f.dept}</span>
-                      </div>
+                      {f.joiningDate && (
+                        <div className="flex items-center gap-2 text-xs text-vibrant-gold font-semibold">
+                          <span className="w-1.5 h-1.5 rounded-full bg-vibrant-gold shrink-0" />
+                          Joining Date: {f.joiningDate}
+                        </div>
+                      )}
                     </div>
 
                     {/* Bottom accent */}

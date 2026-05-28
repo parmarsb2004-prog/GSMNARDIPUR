@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ભરતી - Gram Seva Mandir, Nardipur</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f4f4;
+      color: #222;
+    }
+
+    /* ── Top Banner ── */
+    .top-banner {
+      background: #8B0000;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .top-banner .banner-title {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .top-banner .apply-link {
+      background: #fff;
+      color: #8B0000;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 16px;
+      border-radius: 4px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .top-banner .apply-link:hover { background: #f0d0d0; }
+
+    /* ── Main Container ── */
+    .recruitment-container {
+      max-width: 960px;
+      margin: 30px auto;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    /* ── Section Heading ── */
+    .section-heading {
+      padding: 20px 24px 10px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1a237e;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    /* ── Tab Buttons ── */
+    .tab-bar {
+      display: flex;
+      border-bottom: 2px solid #e0e0e0;
+    }
+    .tab-btn {
+      padding: 12px 28px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #8B0000;
+      text-decoration: underline;
+      background: #fff;
+      border: none;
+      border-right: 1px solid #e0e0e0;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .tab-btn:hover { background: #fdf0f0; }
+    .tab-btn.active {
+      background: #fdf0f0;
+      border-bottom: 3px solid #8B0000;
+      color: #5a0000;
+    }
+
+    /* ── Table Panel ── */
+    .panel { display: none; padding: 20px 16px; }
+    .panel.active { display: block; }
+
+    .rec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .rec-table thead tr {
+      background: #1a237e;
+      color: #fff;
+    }
+    .rec-table thead th {
+      padding: 11px 14px;
+      text-align: left;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .rec-table tbody tr:nth-child(even) { background: #f9f9f9; }
+    .rec-table tbody tr:hover { background: #fdf0f0; }
+    .rec-table tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e8e8e8;
+      vertical-align: middle;
+    }
+    .rec-table .click-link {
+      color: #8B0000;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .rec-table .click-link:hover { color: #5a0000; }
+
+    /* ── Back Button ── */
+    .back-btn-wrap { padding: 16px 16px 20px; }
+    .back-btn {
+      background: #8B0000;
+      color: #fff;
+      border: none;
+      padding: 9px 28px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .back-btn:hover { background: #6a0000; }
+
+    /* ── Old Recruitment placeholder ── */
+    .old-placeholder {
+      text-align: center;
+      padding: 40px 20px;
+      color: #888;
+      font-size: 1rem;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .top-banner { flex-direction: column; align-items: flex-start; }
+      .section-heading { font-size: 1.2rem; }
+      .tab-btn { padding: 10px 16px; font-size: 0.85rem; }
+      .rec-table { font-size: 0.8rem; }
+      .rec-table thead th,
+      .rec-table tbody td { padding: 8px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Banner -->
+  <div class="top-banner">
+    <span class="banner-title">ઓનલાઈન પ્રવેશ અરજી વર્ષ ૨૦૨૪-૨૦૨૫</span>
+    <a href="#" class="apply-link">અત્યારે અરજી કરો! →</a>
+  </div>
+
+  <!-- Main Card -->
+  <div class="recruitment-container">
+
+    <div class="section-heading">ભરતી</div>
+
+    <!-- Tab Buttons -->
+    <div class="tab-bar">
+      <button class="tab-btn" id="btn-old" onclick="showTab('old')">જૂની ભરતી</button>
+      <button class="tab-btn active" id="btn-new" onclick="showTab('new')">નવી ભરતી</button>
+    </div>
+
+    <!-- Old Recruitment Panel -->
+    <div class="panel" id="panel-old">
+      <div class="old-placeholder">જૂની ભરતીની માહિતી ઉપલબ્ધ નથી.</div>
+      <div class="back-btn-wrap">
+        <button class="back-btn" onclick="showTab('new')">← પાછળ</button>
+      </div>
+    </div>
+
+    <!-- New Recruitment Panel -->
+    <div class="panel active" id="panel-new">
+      <table class="rec-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>દસ્તાવેજનું નામ</th>
+            <th>પ્રક્રિયા</th>
+            <th>માન્ય તારીખ</th>
+            <th>પાત્રતા</th>
+            <th>અરજી કરો</th>
+          </tr>
+        </thead>
+        <tbody id="rec-tbody"></tbody>
+      </table>
+      <div class="back-btn-wrap">
+        <button class="back-btn" onclick="goBack()">← પાછળ</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ─────────────────────────────────────────────
+    // DATA — sirf yahan update karo nayi rows ke liye
+    // ─────────────────────────────────────────────
+    const recruitmentData = [
+      {
+        name:        "આચારસંહિતા",
+        process:     "ભરતી આચારસંહિતા",
+        validDate:   "૦૧/૦૧/૨૦૨૪ - ૩૧/૧૨/૨૦૨૪",
+        eligibility: "તમામ ઉમેદવારો",
+        link:        "#"
+      },
+      {
+        name:        "જાહેરાત",
+        process:     "સત્તાવાર જાહેરાત",
+        validDate:   "૦૧/૦૨/૨૦૨૪ - ૨૮/૦૨/૨૦૨૪",
+        eligibility: "લાયક ઉમેદવારો",
+        link:        "#"
+      },
+      {
+        name:        "નિયમો",
+        process:     "ભરતી નિયમો",
+        validDate:   "૦૧/૦૧/૨૦૨૪ - ૩૧/૧૨/૨૦૨૪",
+        eligibility: "તમામ ઉમેદવારો",
+        link:        "#"
+      },
+      {
+        name:        "મહિલાઓને વય મર્યાદામાં છૂટછાટ અંગે",
+        process:     "વય છૂટ પ્રક્રિયા",
+        validDate:   "૦૧/૦૧/૨૦૨૪ - ૩૧/૧૨/૨૦૨૪",
+        eligibility: "મહિલા ઉમેદવારો",
+        link:        "#"
+      },
+      {
+        name:        "માન્ય અમાન્ય યાદી",
+        process:     "ઉમેદવાર ચકાસણી",
+        validDate:   "૧૫/૦૩/૨૦૨૪ - ૩૦/૦૩/૨૦૨૪",
+        eligibility: "અરજી કરેલ ઉમેદવારો",
+        link:        "#"
+      },
+      {
+        name:        "શ્રમ સંયોજક ની ભરતી માટેની પ્રોવિઝનલ આન્સર કી",
+        process:     "આન્સર કી ચકાસણી",
+        validDate:   "૦૫/૦૪/૨૦૨૪ - ૧૫/૦૪/૨૦૨૪",
+        eligibility: "પરીક્ષા આપેલ ઉમેદવારો",
+        link:        "#"
+      },
+      {
+        name:        "શ્રમ સંયોજક રીઝલ્ટ",
+        process:     "પરિણામ જાહેરાત",
+        validDate:   "૦૧/૦૫/૨૦૨૪ - ૩૧/૦૫/૨૦૨૪",
+        eligibility: "પરીક્ષા આપેલ ઉમેદવારો",
+        link:        "#"
+      }
+    ];
+
+    // ─────────────────────────────────────────────
+    // Render table rows from data array
+    // ─────────────────────────────────────────────
+    function renderTable() {
+      const tbody = document.getElementById("rec-tbody");
+      tbody.innerHTML = recruitmentData.map((row, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${row.name}</td>
+          <td>${row.process}</td>
+          <td>${row.validDate}</td>
+          <td>${row.eligibility}</td>
+          <td>
+            <a href="${row.link}" class="click-link" target="_blank" rel="noopener">
+              અહીં ક્લિક કરો
+            </a>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // ─────────────────────────────────────────────
+    // Tab switching
+    // ─────────────────────────────────────────────
+    function showTab(tab) {
+      document.getElementById("panel-old").classList.remove("active");
+      document.getElementById("panel-new").classList.remove("active");
+      document.getElementById("btn-old").classList.remove("active");
+      document.getElementById("btn-new").classList.remove("active");
+
+      document.getElementById("panel-" + tab).classList.add("active");
+      document.getElementById("btn-" + tab).classList.add("active");
+    }
+
+    function goBack() {
+      history.back();
+    }
+
+    // Init
+    renderTable();
+  </script>
+
+</body>
+</html>

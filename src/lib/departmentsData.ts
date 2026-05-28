@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Home, Tractor, GraduationCap, School, BookOpen } from "lucide-react";
+import { Home, Tractor, GraduationCap, School, BookOpen, Landmark, Library } from "lucide-react";
 
 export interface Department {
     id: string;
@@ -12,43 +12,59 @@ export interface Department {
 
 export const departmentsData: Department[] = [
     {
-        id: "home-science",
-        name: "Home Science Management",
-        shortDesc: "Focusing on nutrition, textiles, and family management for a better domestic lifestyle.",
-        icon: Home,
-        courses: ["B.Sc. in Home Science", "Diploma in Nutrition", "Advanced Family Resource Management"],
-        longDesc: "The Department of Home Science Management is dedicated to the study of various aspects of home life and its relationship with the community. Our curriculum integrates theoretical knowledge with practical skills in nutrition, textile science, and human development."
+        id: "gram-seva-mandir",
+        name: "Gram Seva Mandir",
+        shortDesc: "Dedicated to rural service and community development through education and social work.",
+        icon: Landmark,
+        courses: ["Rural Development Program", "Community Service Training", "Social Work Certificate"],
+        longDesc: "Gram Seva Mandir is the founding pillar of GSM Nardipur, committed to serving rural communities through education, social upliftment, and grassroots development initiatives since 1960."
     },
     {
-        id: "farm-management",
-        name: "Farm Management",
-        shortDesc: "Modern agricultural techniques and sustainable farming practices for the future.",
-        icon: Tractor,
-        courses: ["B.Sc. in Agriculture", "Workshop on Sustainable Farming", "Agribusiness Management Certificate"],
-        longDesc: "Our Farm Management department focuses on equipping students with modern agricultural practices. From soil management to agribusiness, we provide a holistic approach to agricultural excellence."
-    },
-    {
-        id: "mahila-gram-vidyapith",
-        name: "Mahila Gram Vidyapith Nardipur",
-        shortDesc: "Empowering women through higher education and rural development initiatives.",
+        id: "mahila-gram-vidhyapith",
+        name: "Mahila Gram Vidhyapith",
+        shortDesc: "Empowering women through higher education — BRS, BBA, MBA, and BCA programs.",
         icon: GraduationCap,
-        courses: ["Bachelor of Rural Science (BRS)", "M.A. in Rural Development", "Women Leadership Program"],
-        longDesc: "Mahila Gram Vidyapith Nardipur is a pioneering institution dedicated to the empowerment of rural women through quality higher education. We focus on academic rigor combined with rural social work."
+        courses: ["Bachelor of Rural Study (BRS)", "BBA (General)", "MBA (General)", "BCA (General)"],
+        longDesc: "Mahila Gram Vidhyapith Nardipur is a pioneering institution dedicated to the empowerment of rural women through quality higher education. We offer undergraduate and postgraduate programs focused on rural science, business, and computer applications."
     },
     {
-        id: "bhagini-vidhyalaya",
-        name: "Bhagini Vidhyalaya B.R. Maheta Vidhyalay",
-        shortDesc: "Strong primary and secondary foundation for students in a nurturing environment.",
+        id: "bhagini-vidhyalay",
+        name: "Bhagini Vidhyalay",
+        shortDesc: "Secondary and higher secondary education nurturing students from 9th to 12th standard.",
         icon: School,
-        courses: ["Secondary Education (General)", "Vocational Studies", "Language Arts"],
-        longDesc: "Named after the visionary B.R. Maheta, this department provides a robust foundation for students. We focus on holistic development, character building, and academic excellence from early stages."
+        courses: ["Secondary Education (SSC - 9th & 10th)", "Higher Secondary Education (HSC - 11th & 12th)", "Vocational Studies"],
+        longDesc: "Bhagini Vidhyalay provides a strong academic foundation at the secondary and higher secondary level. With a focus on holistic development, the school prepares students for higher education and professional life."
     },
     {
-        id: "prayogik-prathamik-shala",
-        name: "Prayogik Prathamik Shala",
-        shortDesc: "Experimental and innovative primary education methods for young learners.",
+        id: "br-maheta-uttar-buniyadi-vidhyalay",
+        name: "B.R. Maheta Uttar Buniyadi Vidhyalay",
+        shortDesc: "Basic education rooted in Gandhian values, focusing on practical and vocational learning.",
         icon: BookOpen,
-        courses: ["Primary Education Curriculum", "Innovative Learning Workshop", "Early Childhood Development"],
-        longDesc: "The Prayogik Prathamik Shala is an experimental primary school that implements innovative teaching methodologies. We believe in learning by doing and fostering curiosity in young minds."
-    }
+        courses: ["Buniyadi Education Program", "Vocational Training", "Life Skills Development"],
+        longDesc: "Named after the visionary B.R. Maheta, this school follows the Buniyadi (basic) education philosophy inspired by Mahatma Gandhi. It emphasizes learning through productive work and character building."
+    },
+    {
+        id: "bhatt-hvc-primary-school",
+        name: "Bhatt H.V.C. Primary School",
+        shortDesc: "Nurturing young minds with a strong primary education foundation from std 1 to 8.",
+        icon: Home,
+        courses: ["Primary Education (Std 1–5)", "Upper Primary Education (Std 6–8)", "Co-curricular Activities"],
+        longDesc: "Bhatt H.V.C. Primary School provides quality primary education in a caring and stimulating environment. The school focuses on building literacy, numeracy, and values in young learners."
+    },
+    {
+        id: "gaushala",
+        name: "Gaushala",
+        shortDesc: "A cow shelter promoting animal welfare, organic farming, and rural sustainability.",
+        icon: Tractor,
+        courses: ["Animal Husbandry Training", "Organic Farming Workshop", "Dairy Management Certificate"],
+        longDesc: "The Gaushala at GSM Nardipur is dedicated to the care and welfare of cows, promoting organic farming, natural dairy practices, and sustainable rural livelihoods in alignment with Indian cultural values."
+    },
+    {
+        id: "library",
+        name: "Library",
+        shortDesc: "A rich repository of knowledge supporting academic research and lifelong learning.",
+        icon: Library,
+        courses: ["Library & Information Science", "Digital Resource Access", "Research Assistance Program"],
+        longDesc: "The GSM Nardipur Library is a central hub of knowledge with an extensive collection of books, journals, and digital resources. It supports students, faculty, and researchers across all departments."
+    },
 ];

@@ -49,12 +49,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     } = supabase.auth.onAuthStateChange(async (_event, session) => {
       const supaUser = session?.user;
       if (supaUser) {
-        const currentRole = (supaUser.user_metadata?.role as Role) ?? null;
-        if (currentRole) {
-          const profile = buildUserFromAuth(supaUser, currentRole);
-          setUser(profile);
-          setRole(profile.role);
-        }
+        // Check role from user_metadata, app_metadata, or default to admin for any authenticated user on admin route
+        const currentRole = (supaUser.user_metadata?.role as Role)
+          || (supaUser.app_metadata?.role as Role)
+          || null;
+        const profile = buildUserFromAuth(supaUser, currentRole || "admin");
+        setUser(profile);
+        setRole(profile.role);
       } else {
         setUser(null);
         setRole(null);
@@ -66,12 +67,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     supabase.auth.getSession().then(({ data }) => {
       const supaUser = data.session?.user;
       if (supaUser) {
-        const currentRole = (supaUser.user_metadata?.role as Role) ?? null;
-        if (currentRole) {
-          const profile = buildUserFromAuth(supaUser, currentRole);
-          setUser(profile);
-          setRole(profile.role);
-        }
+        const currentRole = (supaUser.user_metadata?.role as Role)
+          || (supaUser.app_metadata?.role as Role)
+          || null;
+        const profile = buildUserFromAuth(supaUser, currentRole || "admin");
+        setUser(profile);
+        setRole(profile.role);
       } else {
         setUser(null);
         setRole(null);
@@ -92,40 +93,18 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       const { data, error } = await supabase.auth.signInWithPassword({ email, password: userData.password });
 
       if (error || !data.user) {
-        // eslint-disable-next-line no-console
-        console.error("Supabase signIn error:", error);
-        const msg = error?.message || "Login failed. Check your email and password.";
-        toast.error(msg);
-        alert(msg);
+        toast.error(error?.message || "Login failed. Check your email and password.");
         return;
       }
 
-      // Simple: trust the route they used (student vs admin)
+      // For admin login route, assign admin role directly
       const profile = buildUserFromAuth(data.user, userRole);
-
       setUser(profile);
       setRole(profile.role);
       toast.success("Login successful!");
-
-      // Store login event
-      try {
-        await supabase.from("login_logs").insert({
-          user_id: profile.id,
-          email: profile.email,
-          role: profile.role,
-          logged_in_at: new Date().toISOString(),
-        });
-      } catch {
-        // Ignore logging errors
-      }
-
       navigate(profile.role === "admin" ? "/admin-dashboard" : "/student-dashboard");
     } catch (error: any) {
-      // eslint-disable-next-line no-console
-      console.error("Unexpected login error:", error);
-      const msg = error?.message || "Login failed. Try again.";
-      toast.error(msg);
-      alert(msg);
+      toast.error(error?.message || "Login failed. Try again.");
     }
   };
 
